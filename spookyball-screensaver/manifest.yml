@@ -1,0 +1,47 @@
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/539cd196-b5af-4e1d-a63a-4515557900fd
+
+modules:
+  jira:adminPage:
+    - key: spookyball-admin-config
+      resource: main
+      resolver:
+        function: resolver
+      title: Spookyball Screensaver
+      useAsConfig: true
+      layout: native
+
+  jira:projectSettingsPage:
+    - key: spookyball-project-settings
+      resource: main
+      resolver:
+        function: resolver
+      title: Spookyball Screensaver
+      layout: native
+
+  jira:issueViewBackgroundScript:
+    - key: spookyball-issue-idle-background
+      resource: main
+      resolver:
+        function: resolver
+
+  function:
+    - key: resolver
+      handler: index.handler
+
+resources:
+  - key: main
+    path: static/app
+
+permissions:
+  scopes:
+    - storage:app
+    - read:jira-work
+  content:
+    scripts:
+      - unsafe-eval
+      - 'blob:'
+    styles:
+      - unsafe-inline

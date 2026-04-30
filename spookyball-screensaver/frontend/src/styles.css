@@ -1,0 +1,265 @@
+:root {
+  color-scheme: dark;
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(255, 110, 64, 0.14), transparent 32%),
+    radial-gradient(circle at top right, rgba(68, 138, 255, 0.12), transparent 26%),
+    #09111f;
+  color: #f4f7ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: transparent;
+}
+
+.shell {
+  min-height: 100vh;
+  padding: 24px;
+  display: grid;
+  gap: 20px;
+  background:
+    linear-gradient(180deg, rgba(10, 19, 37, 0.96), rgba(7, 13, 24, 0.96)),
+    radial-gradient(circle at 20% 0%, rgba(255, 122, 48, 0.16), transparent 30%);
+}
+
+.panel {
+  background: rgba(9, 15, 28, 0.88);
+  border: 1px solid rgba(143, 180, 255, 0.18);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.32);
+}
+
+.panel-compact {
+  max-width: 520px;
+}
+
+.kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 12px;
+  color: #92b9ff;
+}
+
+h1, h2 {
+  margin: 8px 0 12px;
+}
+
+.lede,
+.muted,
+.status-inline,
+.background-status {
+  color: #c4d3ee;
+}
+
+.settings-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+  max-width: 560px;
+}
+
+.settings-form label {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.settings-form input,
+.settings-form select,
+.actions button,
+.ghost {
+  border-radius: 12px;
+  border: 1px solid rgba(143, 180, 255, 0.25);
+  background: rgba(11, 18, 34, 0.9);
+  color: #f4f7ff;
+  font: inherit;
+  padding: 12px 14px;
+}
+
+.toggle {
+  grid-auto-flow: column;
+  justify-content: start;
+  align-items: center;
+  gap: 10px;
+}
+
+.toggle input {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.actions button,
+.ghost {
+  cursor: pointer;
+  background: linear-gradient(135deg, #ff7a3d, #ff4f72);
+  border: 0;
+  font-weight: 600;
+}
+
+.actions .secondary {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ghost {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.project-list {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 0;
+  list-style: none;
+}
+
+.project-list li {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(144, 169, 255, 0.14);
+  border: 1px solid rgba(144, 169, 255, 0.2);
+}
+
+.facts {
+  margin: 0;
+}
+
+.facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(143, 180, 255, 0.12);
+}
+
+.facts dt {
+  color: #9db3d8;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.background-status {
+  font-size: 12px;
+  padding: 8px;
+}
+
+.modal-shell {
+  min-height: 100vh;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 102, 51, 0.22), transparent 25%),
+    radial-gradient(circle at 82% 12%, rgba(32, 133, 255, 0.16), transparent 20%),
+    #050914;
+}
+
+.modal-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.metadata {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  color: #c4d3ee;
+}
+
+.stage {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(157, 177, 255, 0.24);
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.45);
+  background: #05070f;
+}
+
+.screensaver-stage {
+  min-height: calc(100vh - 160px);
+}
+
+.scene {
+  width: 100%;
+  height: calc(100vh - 160px);
+  display: block;
+}
+
+.spookyball-frame {
+  width: 100%;
+  height: calc(100vh - 160px);
+  display: block;
+  border: 0;
+  background: #000;
+}
+
+.hud {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(10, 12, 22, 0.72);
+  border: 1px solid rgba(157, 177, 255, 0.22);
+  backdrop-filter: blur(8px);
+  font-size: 13px;
+  line-height: 1.6;
+  min-width: 280px;
+}
+
+.status {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(10, 12, 22, 0.72);
+  border: 1px solid rgba(157, 177, 255, 0.22);
+  color: #dfe7ff;
+}
+
+@media (max-width: 900px) {
+  .shell,
+  .modal-shell {
+    padding: 16px;
+  }
+
+  .metadata {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .scene,
+  .screensaver-stage {
+    min-height: 72vh;
+    height: 72vh;
+  }
+
+  .hud,
+  .status {
+    position: static;
+    margin: 12px;
+  }
+}
